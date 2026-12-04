@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyLux — Inspección de plantas fotovoltaicas con drones e IA</title>
+  <meta name="description" content="Drones con cámara térmica y una IA propia localizan grietas, puntos calientes y suciedad en tu planta fotovoltaica. Primera inspección gratuita de hasta 5 MW.">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/planta-aerea.webp" imagesrcset="img/planta-aerea-960.webp 960w, img/planta-aerea.webp 1672w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <meta name="theme-color" content="#13202E">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="SkyLux">
+  <meta property="og:title" content="SkyLux — Inspección de plantas fotovoltaicas con drones e IA">
+  <meta property="og:description" content="Drones con cámara térmica y una IA propia localizan grietas, puntos calientes y suciedad en tu planta. Primera inspección gratuita de hasta 5 MW.">
+  <!-- TODO cuando haya dominio: og:image y og:url con URL absoluta, y <link rel="canonical"> -->
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="logo" href="#" aria-label="SkyLux, inicio">Sky<span>Lux</span></a>
+    <nav aria-label="Principal" class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#que-detectamos">Qué detectamos</a></li>
+        <li><a href="#primera-inspeccion">Primera inspección</a></li>
+        <li><a href="#calculadora">Calculadora de pérdidas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-light btn-small nav-cta" href="#primera-inspeccion">Solicitar inspección</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="sr-only">Abrir menú</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="img/planta-aerea.webp" srcset="img/planta-aerea-960.webp 960w, img/planta-aerea.webp 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high">
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>Cada panel revisado.</span> <span>Cada fallo, en el mapa.</span></h1>
+          <p class="lead">Nuestros drones recorren tu planta con cámara térmica y visual, y una IA propia localiza grietas, puntos calientes y suciedad. Recibes un informe con cada fallo situado en el mapa, su gravedad y su coste estimado.</p>
+          <div class="ctas">
+            <a class="btn btn-light" href="#primera-inspeccion">Solicitar inspección gratuita</a>
+            <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+          <p class="trust">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.8v3.7c0 3.3 2.3 6.1 5.5 7 3.2-.9 5.5-3.7 5.5-7V3.8L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Vuelos automáticos supervisados por pilotos certificados, conforme a la normativa de AESA.
+          </p>
+        </div>
+
+        <figure class="scan-card" aria-labelledby="scan-caption">
+          <div class="drone">
+            <img src="img/dron-vuelo.webp" alt="Dron de inspección con cámara térmica y visual" width="900" height="348">
+            <span class="beam" aria-hidden="true"></span>
+          </div>
+          <div class="scan-head">
+            <span id="scan-caption">Pasada de inspección térmica</span>
+            <span class="chip">Ejemplo ilustrativo</span>
+          </div>
+          <div class="scan-view" id="scan-view">
+            <img class="scan-base" src="img/termica-puntos-calientes.webp" srcset="img/termica-puntos-calientes-800.webp 800w, img/termica-puntos-calientes.webp 1448w" sizes="(max-width: 560px) calc(100vw - 52px), 404px" alt="" width="1448" height="1086">
+            <img class="scan-thermal" src="img/termica-puntos-calientes.webp" srcset="img/termica-puntos-calientes-800.webp 800w, img/termica-puntos-calientes.webp 1448w" sizes="(max-width: 560px) calc(100vw - 52px), 404px" alt="Imagen térmica de varias filas de paneles con un punto caliente, un módulo con calentamiento parcial y suciedad en la fila inferior." width="1448" height="1086">
+            <span class="scan-line" aria-hidden="true"></span>
+            <span class="mk" style="--x:56.5%;--y:23.5%;--w:8%;--h:10.5%" data-y="29"><b>Punto caliente<i>Gravedad alta</i></b></span>
+            <span class="mk" style="--x:47.8%;--y:50%;--w:16.8%;--h:18.4%" data-y="59"><b>Calentamiento parcial<i>Gravedad media</i></b></span>
+            <span class="mk" style="--x:11%;--y:79%;--w:72%;--h:18.5%" data-y="88"><b>Suciedad acumulada<i>Gravedad baja</i></b></span>
+          </div>
+          <figcaption class="scan-foot">
+            <p aria-live="polite"><strong id="count">0</strong> anomalías localizadas</p>
+            <button type="button" class="replay" id="replay">Repetir pasada</button>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="offer">
+        <div class="offer-intro">
+          <p class="offer-title">Programa Primera Inspección</p>
+          <p class="offer-text">Para plantas de 1 a 50 MW y empresas de mantenimiento fotovoltaico.</p>
+        </div>
+        <dl class="offer-facts">
+          <div><dt>Hasta 5 MW</dt><dd>inspeccionados gratis</dd></div>
+          <div><dt>7 días</dt><dd>para recibir el informe</dd></div>
+          <div><dt>60 días</dt><dd>de acceso a la app</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========== Cómo funciona ========== -->
+    <section class="sec steps" id="como-funciona" aria-labelledby="steps-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="steps-title">De un día de vuelo a un informe en 7 días.</h2>
+          <p>Tres pasos, los mismos en cada inspección.</p>
+        </header>
+
+        <div class="steps-track" id="steps-track">
+        <div class="steps-body">
+          <ol class="steps-list" role="tablist" aria-label="Pasos de la inspección">
+            <li>
+              <button class="step" role="tab" id="tab-vuelo" aria-controls="panel-vuelo" aria-selected="true">
+                <span class="step-n">1</span>
+                <span class="step-t">Vuelo</span>
+                <span class="step-d"><span>Dos pilotos certificados y cuatro drones recorren la planta en un día. El software planifica las rutas y cada vuelo se hace con cámara térmica y visual, conforme a la normativa de AESA.</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="step" role="tab" id="tab-ia" aria-controls="panel-ia" aria-selected="false" tabindex="-1">
+                <span class="step-n">2</span>
+                <span class="step-t">Análisis con IA</span>
+                <span class="step-d"><span>Nuestro software analiza las imágenes sin intervención manual: localiza cada fallo, lo clasifica por gravedad y construye el mapa de la instalación.</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="step" role="tab" id="tab-informe" aria-controls="panel-informe" aria-selected="false" tabindex="-1">
+                <span class="step-n">3</span>
+                <span class="step-t">Informe</span>
+                <span class="step-d"><span>En 7 días tienes cada fallo situado en el mapa, con su gravedad y su coste estimado. Te lo presentamos en una reunión y queda guardado en la app.</span></span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="steps-media">
+            <figure class="step-panel is-on" role="tabpanel" id="panel-vuelo" aria-labelledby="tab-vuelo">
+              <img src="img/dron-inspeccion.webp" srcset="img/dron-inspeccion-800.webp 800w, img/dron-inspeccion.webp 1672w" sizes="(max-width: 960px) calc(100vw - 32px), 680px" alt="Dron con cámara térmica y visual sobrevolando filas de paneles solares." width="1672" height="941" loading="lazy">
+            </figure>
+            <figure class="step-panel" role="tabpanel" id="panel-ia" aria-labelledby="tab-ia" hidden>
+              <img src="img/termica-puntos-calientes.webp" srcset="img/termica-puntos-calientes-800.webp 800w, img/termica-puntos-calientes.webp 1448w" sizes="(max-width: 960px) calc(100vw - 32px), 680px" alt="Imagen térmica de filas de paneles con zonas más calientes que el resto." width="1448" height="1086" loading="lazy">
+              <figcaption>Ejemplo ilustrativo</figcaption>
+            </figure>
+            <figure class="step-panel" role="tabpanel" id="panel-informe" aria-labelledby="tab-informe" hidden>
+              <img src="img/tecnico-informe.webp" srcset="img/tecnico-informe-800.webp 800w, img/tecnico-informe.webp 1536w" sizes="(max-width: 960px) calc(100vw - 32px), 680px" alt="Técnico en la planta consultando en una tableta el mapa con los fallos marcados." width="1536" height="1024" loading="lazy">
+            </figure>
+          </div>
+        </div>
+        <div class="steps-spacer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Qué detectamos ========== -->
+    <section class="sec faults" id="que-detectamos" aria-labelledby="faults-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="faults-title">Lo que no se ve desde el suelo.</h2>
+          <p>La cámara térmica encuentra lo que se calienta de más; la visual, lo que está roto o sucio. El software analiza las dos.</p>
+        </header>
+
+        <div class="faults-body">
+          <div class="faults-photos">
+            <figure class="ph ph-tall">
+              <img src="img/microfisura.webp" srcset="img/microfisura-700.webp 700w, img/microfisura.webp 1254w" sizes="(max-width: 960px) 58vw, 330px" alt="Módulo solar con dos células agrietadas por microfisuras." width="1254" height="1254" loading="lazy">
+              <figcaption>Microfisuras en dos células</figcaption>
+            </figure>
+            <figure class="ph">
+              <img src="img/suciedad.webp" srcset="img/suciedad-560.webp 560w, img/suciedad.webp 1024w" sizes="(max-width: 960px) 42vw, 240px" alt="Panel solar cubierto de polvo acumulado en la parte baja." width="1024" height="1024" loading="lazy">
+              <figcaption>Polvo acumulado</figcaption>
+            </figure>
+          </div>
+
+          <table class="faults-table">
+            <caption class="sr-only">Fallos que detecta la inspección y con qué cámara</caption>
+            <thead>
+              <tr><th scope="col">Fallo</th><th scope="col">Cámara</th><th scope="col">Qué provoca</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Grietas y microfisuras</th>
+                <td><span class="cam">Visual</span> <span class="cam">Térmica</span></td>
+                <td>Células que dejan de producir y pueden acabar en un punto caliente.</td>
+              </tr>
+              <tr>
+                <th scope="row">Puntos calientes</th>
+                <td><span class="cam">Térmica</span></td>
+                <td>Pérdida de producción del módulo y desgaste acelerado.</td>
+              </tr>
+              <tr>
+                <th scope="row">Roturas</th>
+                <td><span class="cam">Visual</span></td>
+                <td>Cristal o marco dañado que deja entrar humedad.</td>
+              </tr>
+              <tr>
+                <th scope="row">Polvo y suciedad</th>
+                <td><span class="cam">Visual</span></td>
+                <td>Menos luz sobre la célula y menos energía en toda la fila.</td>
+              </tr>
+              <tr>
+                <th scope="row">Fallos en sensores</th>
+                <td><span class="cam">Visual</span> <span class="cam">Térmica</span></td>
+                <td>Datos de producción poco fiables para decidir el mantenimiento.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Primera inspección ========== -->
+    <section class="sec program" id="primera-inspeccion" aria-labelledby="program-title">
+      <div class="program-frame">
+        <div class="wrap program-body">
+          <div class="program-copy">
+            <h2 id="program-title">Tu primera inspección, gratis.</h2>
+            <p class="program-lead">Queremos que compruebes el resultado antes de decidir. Inspeccionamos hasta 5 MW de tu planta y recibes el mismo informe que un cliente con suscripción.</p>
+
+            <dl class="terms">
+              <div><dt>Qué incluye</dt><dd>Un día de vuelo, informe en 7 días presentado en reunión y 60 días de acceso libre a la app.</dd></div>
+              <div><dt>Para quién</dt><dd>Propietarios de plantas de 1 a 50 MW y empresas de mantenimiento fotovoltaico.</dd></div>
+              <div><dt>Dónde</dt><dd>Andalucía, Extremadura, Castilla-La Mancha y Murcia.</dd></div>
+              <div><dt>Si sigues</dt><dd>20 % de descuento el primer año si contratas en los 30 días siguientes.</dd></div>
+              <div><dt>A cambio</dt><dd>Nos cedes los datos de la inspección para seguir mejorando el software.</dd></div>
+            </dl>
+          </div>
+
+          <form class="lead-form" id="lead-form" novalidate>
+            <p class="form-title">Solicitar inspección gratuita</p>
+            <div class="hp" aria-hidden="true">
+              <label for="f-web">No rellenes este campo</label>
+              <input id="f-web" name="web" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-nombre">Nombre y apellidos</label>
+              <input id="f-nombre" name="nombre" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-empresa">Empresa</label>
+              <input id="f-empresa" name="empresa" autocomplete="organization" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="f-tel">Teléfono <span>(opcional)</span></label>
+                <input id="f-tel" name="telefono" type="tel" autocomplete="tel">
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Eres…</legend>
+              <div class="seg">
+                <label><input type="radio" name="perfil" value="propietario" required> Propietario de la planta</label>
+                <label><input type="radio" name="perfil" value="mantenimiento"> Empresa de mantenimiento</label>
+              </div>
+            </fieldset>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-zona">Comunidad de la planta</label>
+                <select id="f-zona" name="zona" required>
+                  <option value="">Elige una</option>
+                  <option>Andalucía</option>
+                  <option>Extremadura</option>
+                  <option>Castilla-La Mancha</option>
+                  <option>Murcia</option>
+                  <option>Otra</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-mw">Potencia (MW)</label>
+                <input id="f-mw" name="potencia" type="number" inputmode="decimal" min="0.1" step="0.1" required>
+              </div>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="privacidad" required>
+              <span>Acepto la <a href="privacidad.html">política de privacidad</a> y ceder los datos de la inspección para mejorar el software.</span>
+            </label>
+            <button class="btn btn-dark" type="submit">Solicitar inspección gratuita</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Calculadora ========== -->
+    <section class="sec calc" id="calculadora" aria-labelledby="calc-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="calc-title">¿Cuánto te cuesta un fallo que nadie ha visto?</h2>
+          <p>Pon los datos de tu planta. El cálculo es orientativo: producción anual × pérdida por fallos × precio de venta.</p>
+        </header>
+
+        <div class="calc-body">
+          <form class="calc-inputs" id="calc" onsubmit="return false">
+            <div class="calc-field">
+              <label for="c-mw">Potencia de la planta</label>
+              <output for="c-mw" id="o-mw">10 MW</output>
+              <input id="c-mw" type="range" min="1" max="50" step="1" value="10">
+            </div>
+            <div class="calc-field">
+              <label for="c-h">Horas equivalentes al año</label>
+              <output for="c-h" id="o-h">1.800 h</output>
+              <input id="c-h" type="range" min="1200" max="2200" step="50" value="1800">
+            </div>
+            <div class="calc-field">
+              <label for="c-loss">Producción perdida por fallos sin detectar</label>
+              <output for="c-loss" id="o-loss">3 %</output>
+              <input id="c-loss" type="range" min="0.5" max="10" step="0.5" value="3">
+            </div>
+            <div class="calc-field">
+              <label for="c-price">Precio de venta de la energía</label>
+              <output for="c-price" id="o-price">60 €/MWh</output>
+              <input id="c-price" type="range" min="20" max="150" step="5" value="60">
+            </div>
+          </form>
+
+          <div class="calc-result" aria-live="polite">
+            <p class="calc-label">Dejas de ingresar cada año</p>
+            <p class="calc-big"><span id="r-eur">32.400</span> €</p>
+            <dl class="calc-break">
+              <div><dt>Producción anual</dt><dd id="r-prod">18.000 MWh</dd></div>
+              <div><dt>Energía perdida</dt><dd id="r-lost">540 MWh</dd></div>
+              <div><dt>Al mes</dt><dd id="r-month">2.700 €</dd></div>
+            </dl>
+            <a class="btn btn-light" href="#primera-inspeccion">Ver mis fallos reales gratis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== App e informe ========== -->
+    <section class="sec app" aria-labelledby="app-title">
+      <div class="wrap app-body">
+        <figure class="ph app-photo">
+          <img src="img/tecnico-informe.webp" srcset="img/tecnico-informe-800.webp 800w, img/tecnico-informe.webp 1536w" sizes="(max-width: 960px) calc(100vw - 32px), 640px" alt="Técnico consultando en una tableta el mapa de la planta con los fallos marcados." width="1536" height="1024" loading="lazy">
+        </figure>
+        <div class="app-copy">
+          <h2 id="app-title">El informe no se queda en un PDF.</h2>
+          <p>Todo lo que encuentra la inspección queda en nuestra app web, para tu equipo de mantenimiento y para la próxima revisión.</p>
+          <ul class="app-list">
+            <li><strong>Mapa de la instalación</strong> con cada fallo en su módulo.</li>
+            <li><strong>Vista térmica y visual</strong> de cada panel.</li>
+            <li><strong>Análisis 3D</strong> de la planta.</li>
+            <li><strong>Gravedad y coste estimado</strong> para decidir qué reparar primero.</li>
+            <li><strong>Historial de mantenimiento</strong> de inspección en inspección.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Equipo y pilotos ========== -->
+    <section class="sec crew" aria-labelledby="crew-title">
+      <div class="crew-frame">
+        <img class="crew-bg" src="img/software-campo.webp" srcset="img/software-campo-800.webp 800w, img/software-campo.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" loading="lazy">
+        <div class="crew-card">
+          <h2 id="crew-title">Software propio, pilotos en el campo.</h2>
+          <p>El análisis lo hace nuestra IA, pero cada vuelo tiene detrás a dos pilotos certificados que mantienen los drones a la vista y cumplen la normativa de AESA.</p>
+          <p>El software funciona con cualquier modelo de dron, así que la inspección se adapta a tu planta y no al revés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Cierre ========== -->
+    <section class="sec closing" id="contacto" aria-labelledby="closing-title">
+      <div class="wrap closing-body">
+        <h2 id="closing-title">Revisa 5 MW de tu planta sin coste.</h2>
+        <a class="btn btn-dark" href="#primera-inspeccion">Solicitar inspección gratuita</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-body">
+      <div class="foot-brand">
+        <a class="logo" href="#" aria-label="SkyLux, inicio">Sky<span>Lux</span></a>
+        <p>Inspección de plantas fotovoltaicas con drones e IA. Sede en Irlanda, trabajando en España.</p>
+        <p class="foot-note">Proyecto académico: SkyLux es una empresa ficticia y esta web es una demostración.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Pie de página">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#que-detectamos">Qué detectamos</a>
+        <a href="#primera-inspeccion">Primera inspección</a>
+        <a href="#calculadora">Calculadora de pérdidas</a>
+      </nav>
+      <!-- TODO: email, teléfono y LinkedIn cuando los envíe el cliente -->
+    </div>
+    <div class="wrap foot-legal">
+      <p>© 2026 SkyLux LTD</p>
+      <p><a href="aviso-legal.html">Aviso legal</a> <a href="privacidad.html">Privacidad</a> <a href="cookies.html">Cookies</a></p>
+    </div>
+  </footer>
+
+  <script src="js/hero.js?v=7"></script>
+  <script src="js/secciones.js?v=10"></script>
+</body>
+</html>

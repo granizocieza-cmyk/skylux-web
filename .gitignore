@@ -1,0 +1,14 @@
+# Fotos descartadas (no se usan en la web)
+img/pilotos-campo.webp
+img/pilotos-furgoneta.webp
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+# Documentos internos del proyecto (solo en local)
+brief.md
+diseno.md
+traspaso.md
+# Restos de la versión para Hostinger (GitHub Pages no ejecuta PHP ni .htaccess)
+enviar.php
+.htaccess
