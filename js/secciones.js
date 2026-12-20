@@ -32,7 +32,7 @@
   const list = document.querySelector('.steps-list');
   if (track && list) {
     const items = [...list.children];
-    const desktop = window.matchMedia('(min-width: 961px)');
+    const desktop = window.matchMedia('(min-width: 961px), (min-height: 760px)'); // mismo criterio que el CSS
     let current = 0, ticking = false;
     list.classList.add('scrolly');
 
@@ -51,7 +51,6 @@
     const update = () => {
       ticking = false;
       const p = progress();
-      list.style.setProperty('--line', p);
       let idx;
       if (desktop.matches) idx = Math.min(items.length - 1, Math.floor(p * items.length));
       else {
