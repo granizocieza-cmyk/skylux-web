@@ -604,7 +604,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
   display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; column-gap: var(--s3); row-gap: 6px;
   padding: var(--s4) 0; border-top: 1px solid rgb(19 32 46 / .14);
 }
-.about-n { color: var(--aluminio); font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.about-n { color: var(--caliente); font-size: 0.85rem; font-weight: 650; letter-spacing: 0.06em; text-decoration: none; cursor: help; }
 .about-name {
   font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.1; letter-spacing: -0.02em;
   font-weight: 600; font-variation-settings: "wdth" 112;
